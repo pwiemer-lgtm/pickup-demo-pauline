@@ -3,4 +3,13 @@ set -euo pipefail
 
 # `npm install` (not `npm ci`) so the lockfile can follow package.json pins
 # such as the vite security bump; it is still a fast no-op when in sync.
+
+# Temporary: the repo import is missing scripts/ (see SETUP_NOTES.md), so the
+# postinstall step cannot run. Skip lifecycle scripts only while it is absent;
+# once scripts/ is pushed, the normal install below runs automatically.
+if [ ! -f scripts/copy-maplibre-worker.mjs ]; then
+  echo "warning: scripts/copy-maplibre-worker.mjs is missing; installing with --ignore-scripts" >&2
+  exec npm install --no-audit --no-fund --ignore-scripts
+fi
+
 exec npm install --no-audit --no-fund

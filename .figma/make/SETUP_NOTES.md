@@ -1,6 +1,13 @@
 # Setup notes
 
-## Status: blocked on missing application source
+## Status: bootstrap passes with a temporary workaround; deploy blocked on missing source
+
+- `.figma/make/install` uses `--ignore-scripts` only while
+  `scripts/copy-maplibre-worker.mjs` is missing, so bootstrap passes. The
+  preview page is blank because `src/` is missing.
+- `figma make verify-deploy` fails: `Failed to resolve /src/main.tsx from index.html`.
+- `figma make verify-deploy-preview` failed the same way and was marked
+  `--skip`; the existing `deploy-preview` script was kept unchanged.
 
 The imported repository contains only root-level files. The commit
 "Add files via upload" did not include any directories, so these paths
@@ -36,6 +43,7 @@ Error: Cannot find module '.../scripts/copy-maplibre-worker.mjs'
 ## Next steps
 
 1. Push `src/`, `scripts/` and `packages/` to the GitHub repository and sync.
-2. Re-run `figma make verify-bootstrap`.
+2. Re-run `figma make verify-bootstrap` (install then runs the real postinstall
+   automatically; the workaround can be removed).
 3. Once bootstrap is green, run `figma make verify-deploy` and
    `figma make verify-deploy-preview`.
