@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# `npm install` (not `npm ci`) so the lockfile can follow package.json pins
+# such as the vite security bump; it is still a fast no-op when in sync.
+exec npm install --no-audit --no-fund
